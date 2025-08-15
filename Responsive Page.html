@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Landing Page</title>
+<style>
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        line-height: 1.6;
+    }
+
+    
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: transparent;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    nav.scrolled {
+        background: #222;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    nav .logo {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+    }
+
+    nav ul li {
+        margin: 0 15px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 1rem;
+        padding: 5px 10px;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    nav ul li a:hover {
+        background: white;
+        color: black;
+        border-radius: 5px;
+    }
+
+    
+    .hero {
+        height: 100vh;
+        background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?fit=crop&w=1600&q=80') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+        color: white;
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 600px;
+    }
+
+    
+    section {
+        padding: 60px 20px;
+        max-width: 900px;
+        margin: auto;
+    }
+
+    
+    @media (max-width: 768px) {
+        nav ul {
+            flex-direction: column;
+            position: absolute;
+            top: 60px;
+            right: -200px;
+            background: #222;
+            width: 200px;
+            transition: right 0.3s ease;
+        }
+
+        nav ul.show {
+            right: 0;
+        }
+
+        nav ul li {
+            margin: 15px 0;
+        }
+
+        .menu-toggle {
+            display: block;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+    
+    section {
+        padding: 30px 20px; /* Reduced from 60px */
+        max-width: 900px;
+        margin: auto;
+        scroll-margin-top: 80px; /* So navbar doesn't overlap */
+    }
+
+    /* Reduce space above h2 headings */
+    section h2 {
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+</style>
+</head>
+<body>
+
+
+<nav id="navbar">
+    <div class="logo"></div>
+    <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+    <ul id="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+
+<div class="hero" id="home">
+    <h1>Welcome to My Landing Page</h1>
+    
+</div>
+
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="font-family: 'Times New Roman', Times, serif;">   &emsp;&emsp;We are a passionate team dedicated to delivering high-quality web solutions that help businesses grow and succeed in the digital world. Our mission is to create user-friendly, visually appealing, and fully responsive websites that provide an exceptional experience for every visitor.
+
+<br>With expertise in modern web technologies, we combine creativity and technical skills to bring your ideas to life. Whether you need a personal portfolio, a business website, or a custom web application, we are committed to delivering excellence at every step of the process.</p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <p>We offer a wide range of web development services tailored to meet the needs of individuals, startups, and established businesses. Our solutions are designed to be modern, responsive, and performance-driven.
+
+<br>->Responsive Website Design-Beautiful layouts that adapt perfectly to any screen size.
+
+<br>->Custom Web Development-Feature-rich websites built to match your unique requirements.
+
+<br>->UI/UX Design-Engaging and intuitive designs that enhance user experience.
+
+<br>->Website Maintenance-Ongoing support to keep your website secure and up to date.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>📍Address: 123 Web Street, Hyderabad, India
+      <br>📧 Email: contact@mywebsite.com
+     <br>📞 Phone: +91 98765 43210</p>
+</section>
+
+<script>
+   
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    menuToggle.addEventListener('click', function() {
+        menu.classList.toggle('show');
+    });
+</script>
+
+</body>
+</html>
